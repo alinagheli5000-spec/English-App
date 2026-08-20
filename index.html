@@ -1,0 +1,2906 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>AliNagheli</title>
+
+<link rel="manifest" href="./manifest.json">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:#f5f2ff;
+color:#29213d;
+font-family:Tahoma,Arial,sans-serif;
+padding-bottom:85px
+}
+
+header{
+background:linear-gradient(135deg,#7c3aed,#4c1d95);
+color:white;
+padding:24px 18px;
+border-radius:0 0 28px 28px
+}
+
+header h1{
+margin:7px 0;
+font-size:27px
+}
+
+main{
+padding:14px;
+max-width:700px;
+margin:auto
+}
+
+.page{display:none}
+.page.active{display:block}
+
+.card{
+background:white;
+padding:17px;
+margin:12px 0;
+border-radius:20px;
+box-shadow:0 4px 16px #00000010
+}
+
+input,select,textarea{
+width:100%;
+padding:12px;
+margin:6px 0;
+border:1px solid #ddd;
+border-radius:12px;
+font-family:Tahoma
+}
+
+textarea{
+min-height:85px
+}
+
+button{
+border:0;
+border-radius:12px;
+padding:12px;
+width:100%;
+margin:5px 0;
+background:#6d28d9;
+color:white;
+font-family:Tahoma;
+cursor:pointer
+}
+
+button:active{
+transform:scale(.98)
+}
+
+.red{background:#dc2626}
+.green{background:#16a34a}
+.gray{background:#64748b}
+.orange{background:#ea580c}
+.blue{background:#2563eb}
+
+.bottom{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+height:75px;
+background:white;
+display:grid;
+grid-template-columns:repeat(5,1fr);
+box-shadow:0 -4px 18px #0002;
+z-index:20
+}
+
+.bottom button{
+background:white;
+color:#555;
+margin:0;
+border-radius:0;
+font-size:10px
+}
+
+.bottom button.active{
+color:#6d28d9;
+font-weight:bold
+}
+
+.stat{
+display:flex;
+justify-content:space-between;
+padding:13px;
+background:#faf9ff;
+border-radius:13px;
+margin:8px 0
+}
+
+.student,
+.day,
+.session,
+.finance{
+background:#faf9ff;
+padding:14px;
+margin:10px 0;
+border-radius:15px;
+border-right:5px solid #6d28d9
+}
+
+.finance{
+border-right-color:#16a34a
+}
+
+.badge{
+display:inline-block;
+background:#ede9fe;
+color:#6d28d9;
+padding:6px 10px;
+border-radius:20px;
+font-size:11px;
+margin:3px
+}
+
+.badge.waiting{
+background:#fff7ed;
+color:#ea580c
+}
+
+.badge.registered{
+background:#f0fdf4;
+color:#16a34a
+}
+
+.badge.graduate{
+background:#eff6ff;
+color:#2563eb
+}
+
+.modal{
+position:fixed;
+inset:0;
+background:#0008;
+display:none;
+align-items:center;
+justify-content:center;
+padding:15px;
+z-index:50
+}
+
+.modalBox{
+background:white;
+width:100%;
+max-width:600px;
+max-height:92vh;
+overflow:auto;
+padding:18px;
+border-radius:22px
+}
+
+.dayTitle{
+font-weight:bold;
+color:#6d28d9;
+font-size:18px
+}
+
+.empty{
+text-align:center;
+color:#888;
+padding:20px
+}
+
+h2{
+margin-top:0
+}
+
+hr{
+border:0;
+border-top:1px solid #eee;
+margin:18px 0
+}
+
+.profile{
+text-align:center;
+padding:15px
+}
+
+.teacherIcon{
+font-size:70px;
+margin:10px
+}
+
+.moneyPositive{
+color:#dc2626;
+font-weight:bold
+}
+
+.moneyNegative{
+color:#16a34a;
+font-weight:bold
+}
+
+.moneyZero{
+color:#64748b;
+font-weight:bold
+}
+
+.small{
+font-size:11px;
+color:#777
+}
+
+.alarmBox{
+background:#fff7ed;
+border:1px solid #fed7aa;
+padding:15px;
+border-radius:15px;
+margin-top:10px
+}
+
+.alarmOn{
+background:#f0fdf4;
+border-color:#bbf7d0
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<small>Personal English Teacher Manager</small>
+
+<h1>AliNagheli 👋</h1>
+
+<div>مدیریت هوشمند زبان‌آموزان</div>
+
+</header>
+
+
+<main>
+
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+<div class="card">
+
+<h2>🏠 داشبورد</h2>
+
+<div class="stat">
+<span>👨‍🎓 کل زبان‌آموزان</span>
+<b id="studentCount">0</b>
+</div>
+
+<div class="stat">
+<span>⏳ در صف انتظار</span>
+<b id="waitingCount">0</b>
+</div>
+
+<div class="stat">
+<span>🟢 ثبت‌نام‌شده</span>
+<b id="registeredCount">0</b>
+</div>
+
+<div class="stat">
+<span>🎓 فارغ‌التحصیل</span>
+<b id="graduateCount">0</b>
+</div>
+
+<div class="stat">
+<span>📅 کلاس‌ها</span>
+<b id="classCount">0</b>
+</div>
+
+<div class="stat">
+<span>💰 مجموع بدهی</span>
+<b id="dashboardDebt">0</b>
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h3>⚡ دسترسی سریع</h3>
+
+<button onclick="page('studentsPage')">
+👨‍🎓 مدیریت زبان‌آموزان
+</button>
+
+<button onclick="page('finance')">
+💰 امور مالی
+</button>
+
+<button onclick="page('schedule')">
+📅 برنامه کلاس‌ها
+</button>
+
+<button onclick="page('teacher')">
+👨‍🏫 درباره استاد
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h3>🔔 وضعیت هشدار کلاس‌ها</h3>
+
+<div id="alarmStatus" class="alarmBox">
+در حال بررسی...
+</div>
+
+<button onclick="requestNotificationPermission()">
+🔔 فعال‌سازی اعلان‌ها
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- STUDENTS -->
+
+<section id="studentsPage" class="page">
+
+<div class="card">
+
+<h2>➕ ثبت زبان‌آموز</h2>
+
+<input id="firstName" placeholder="نام">
+
+<input id="lastName" placeholder="نام خانوادگی">
+
+<input id="birthDate" type="date">
+
+<input id="phone" placeholder="شماره تلفن">
+
+
+<select id="status">
+
+<option value="waiting">
+⏳ در صف انتظار
+</option>
+
+<option value="registered">
+🟢 ثبت‌نام شده
+</option>
+
+<option value="graduate">
+🎓 فارغ‌التحصیل شده
+</option>
+
+</select>
+
+
+<input id="book" placeholder="📚 نام کتاب">
+
+
+<input
+id="weeklySessions"
+type="number"
+min="1"
+placeholder="📅 تعداد جلسات در هفته">
+
+
+<input
+id="sessionPrice"
+type="number"
+min="0"
+placeholder="💰 قیمت مبنای هر جلسه به ریال">
+
+
+<select id="classDay">
+
+<option>شنبه</option>
+<option>یکشنبه</option>
+<option>دوشنبه</option>
+<option>سه‌شنبه</option>
+<option>چهارشنبه</option>
+<option>پنجشنبه</option>
+<option>جمعه</option>
+
+</select>
+
+
+<label>🕐 ساعت شروع کلاس</label>
+
+<input id="classStart" type="time">
+
+
+<label>🕐 ساعت پایان کلاس</label>
+
+<input id="classEnd" type="time">
+
+
+<textarea
+id="goal"
+placeholder="🎯 هدف زبان‌آموز">
+</textarea>
+
+
+<button onclick="addStudent()">
+💾 ذخیره زبان‌آموز
+</button>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>👨‍🎓 زبان‌آموزان</h2>
+
+
+<input
+id="search"
+placeholder="🔎 جستجوی نام، نام خانوادگی یا تلفن"
+oninput="searchStudents()">
+
+
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px">
+
+<button
+onclick="filterStatus('waiting')"
+class="orange">
+⏳ انتظار
+</button>
+
+<button
+onclick="filterStatus('registered')"
+class="green">
+🟢 ثبت‌نام
+</button>
+
+<button
+onclick="filterStatus('graduate')"
+class="blue">
+🎓 فارغ‌التحصیل
+</button>
+
+</div>
+
+
+<button onclick="showStudents()">
+👥 نمایش همه
+</button>
+
+
+<div id="studentList"></div>
+
+</div>
+
+</section>
+
+
+
+<!-- FINANCE -->
+
+<section id="finance" class="page">
+
+<div class="card">
+
+<h2>💰 امور مالی</h2>
+
+
+<div class="stat">
+<span>💵 کل دریافتی</span>
+<b id="totalReceived">0</b>
+</div>
+
+
+<div class="stat">
+<span>🔴 کل بدهی</span>
+<b id="totalDebt">0</b>
+</div>
+
+
+<div class="stat">
+<span>🟢 کل بستانکاری</span>
+<b id="totalCredit">0</b>
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>📋 حساب زبان‌آموزان</h2>
+
+<div id="financeList"></div>
+
+</div>
+
+</section>
+
+
+
+<!-- SCHEDULE -->
+
+<section id="schedule" class="page">
+
+<div class="card">
+
+<h2>📅 برنامه کلاس‌ها</h2>
+
+<div id="calendar"></div>
+
+</div>
+
+</section>
+
+
+
+<!-- REPORTS -->
+
+<section id="reports" class="page">
+
+<div class="card">
+
+<h2>📊 گزارش کلی</h2>
+
+<div class="stat">
+<span>👨‍🎓 کل زبان‌آموزان</span>
+<b id="rStudents">0</b>
+</div>
+
+<div class="stat">
+<span>⏳ انتظار</span>
+<b id="rWaiting">0</b>
+</div>
+
+<div class="stat">
+<span>🟢 ثبت‌نام‌شده</span>
+<b id="rRegistered">0</b>
+</div>
+
+<div class="stat">
+<span>🎓 فارغ‌التحصیل</span>
+<b id="rGraduate">0</b>
+</div>
+
+<div class="stat">
+<span>📅 کلاس‌ها</span>
+<b id="rClasses">0</b>
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- TEACHER -->
+
+<section id="teacher" class="page">
+
+<div class="card profile">
+
+<div class="teacherIcon">
+👨‍🏫
+</div>
+
+<h2>علی ناقلی</h2>
+
+<h3>مدرس زبان انگلیسی</h3>
+
+<hr>
+
+<p>
+<b>
+🎓 کارشناس ارشد آموزش زبان انگلیسی
+</b>
+</p>
+
+<p>
+با بیش از
+<b>۲۰ سال سابقه تدریس زبان انگلیسی</b>
+</p>
+
+<hr>
+
+<h3>🌍 مدرس دوره‌های بین‌المللی</h3>
+
+<p>
+TOEFL • IELTS • PTE
+</p>
+
+<p>
+MCHE • MSRT • KET • PET
+</p>
+
+<hr>
+
+<h3>🎓 دوره‌های تربیت مدرس</h3>
+
+<p>
+برگزارکننده دوره‌های ویژه
+<b>
+TTC تربیت مدرس زبان انگلیسی
+</b>
+</p>
+
+<hr>
+
+<p>
+📞
+<b>۰۹۱۴۱۸۹۲۷۶۸</b>
+</p>
+
+<p>
+📧
+<b>Ali.Naghelu5000@gmail.com</b>
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- SETTINGS -->
+
+<section id="settings" class="page">
+
+<div class="card">
+
+<h2>⚙️ تنظیمات</h2>
+
+<button
+class="green"
+onclick="backup()">
+💾 پشتیبان‌گیری
+</button>
+
+<button
+class="orange"
+onclick="exportData()">
+📤 خروجی اطلاعات
+</button>
+
+<button
+onclick="requestNotificationPermission()">
+🔔 فعال‌سازی اعلان
+</button>
+
+<button
+class="red"
+onclick="clearAll()">
+🗑️ حذف همه اطلاعات
+</button>
+
+</div>
+
+</section>
+
+</main>
+
+
+
+<!-- NAVIGATION -->
+
+<div class="bottom">
+
+<button
+onclick="page('home')"
+id="navHome">
+
+🏠
+<br>
+خانه
+
+</button>
+
+
+<button
+onclick="page('studentsPage')"
+id="navStudents">
+
+👨‍🎓
+<br>
+زبان‌آموز
+
+</button>
+
+
+<button
+onclick="page('finance')"
+id="navFinance">
+
+💰
+<br>
+مالی
+
+</button>
+
+
+<button
+onclick="page('schedule')"
+id="navSchedule">
+
+📅
+<br>
+کلاس
+
+</button>
+
+
+<button
+onclick="page('teacher')"
+id="navTeacher">
+
+👨‍🏫
+<br>
+استاد
+
+</button>
+
+</div>
+
+
+
+<!-- PROFILE MODAL -->
+
+<div id="profileModal" class="modal">
+
+<div class="modalBox">
+
+<div id="profileContent"></div>
+
+<button
+class="gray"
+onclick="closeProfile()">
+بستن
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- EDIT MODAL -->
+
+<div id="editModal" class="modal">
+
+<div class="modalBox">
+
+<h2>✏️ ویرایش زبان‌آموز</h2>
+
+
+<input
+id="editFirstName"
+placeholder="نام">
+
+
+<input
+id="editLastName"
+placeholder="نام خانوادگی">
+
+
+<input
+id="editBirthDate"
+type="date">
+
+
+<input
+id="editPhone"
+placeholder="شماره تلفن">
+
+
+<select id="editStatus">
+
+<option value="waiting">
+⏳ در صف انتظار
+</option>
+
+<option value="registered">
+🟢 ثبت‌نام شده
+</option>
+
+<option value="graduate">
+🎓 فارغ‌التحصیل شده
+</option>
+
+</select>
+
+
+<input
+id="editBook"
+placeholder="نام کتاب">
+
+
+<input
+id="editWeeklySessions"
+type="number"
+placeholder="جلسات در هفته">
+
+
+<input
+id="editSessionPrice"
+type="number"
+placeholder="قیمت هر جلسه به ریال">
+
+
+<select id="editClassDay">
+
+<option>شنبه</option>
+<option>یکشنبه</option>
+<option>دوشنبه</option>
+<option>سه‌شنبه</option>
+<option>چهارشنبه</option>
+<option>پنجشنبه</option>
+<option>جمعه</option>
+
+</select>
+
+
+<input
+id="editClassStart"
+type="time">
+
+
+<input
+id="editClassEnd"
+type="time">
+
+
+<textarea
+id="editGoal"
+placeholder="هدف">
+</textarea>
+
+
+<button onclick="saveEdit()">
+💾 ذخیره تغییرات
+</button>
+
+
+<button
+class="gray"
+onclick="closeEdit()">
+انصراف
+</button>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+/* ==========================
+DATABASE
+========================== */
+
+let students=[];
+let classes=[];
+let editingIndex=-1;
+let profileIndex=-1;
+
+try{
+
+students=
+JSON.parse(
+localStorage.getItem("ali_students")||"[]"
+);
+
+classes=
+JSON.parse(
+localStorage.getItem("ali_classes")||"[]"
+);
+
+}catch(e){
+
+students=[];
+classes=[];
+
+}
+
+
+
+/* ==========================
+MIGRATION
+========================== */
+
+students.forEach(s=>{
+
+if(!s.firstName){
+
+let parts=
+(s.name||"").split(" ");
+
+s.firstName=
+parts.shift()||"";
+
+s.lastName=
+parts.join(" ");
+
+}
+
+if(!s.lastName)
+s.lastName="";
+
+if(!s.birthDate)
+s.birthDate="";
+
+if(!s.status)
+s.status="registered";
+
+if(!s.weeklySessions)
+s.weeklySessions=1;
+
+if(!s.sessionPrice)
+s.sessionPrice=0;
+
+if(!s.classDay)
+s.classDay="شنبه";
+
+if(!s.classStart)
+s.classStart="";
+
+if(!s.classEnd)
+s.classEnd="";
+
+if(!s.payments)
+s.payments=[];
+
+if(!s.sessions)
+s.sessions=[];
+
+if(!s.goal)
+s.goal="";
+
+});
+
+
+
+/* ==========================
+SAVE
+========================== */
+
+function saveData(){
+
+localStorage.setItem(
+"ali_students",
+JSON.stringify(students)
+);
+
+localStorage.setItem(
+"ali_classes",
+JSON.stringify(classes)
+);
+
+}
+
+
+
+/* ==========================
+NAVIGATION
+========================== */
+
+function page(id){
+
+document
+.querySelectorAll(".page")
+.forEach(x=>
+x.classList.remove("active")
+);
+
+document
+.getElementById(id)
+.classList.add("active");
+
+
+document
+.querySelectorAll(".bottom button")
+.forEach(x=>
+x.classList.remove("active")
+);
+
+
+let nav={
+
+home:"navHome",
+studentsPage:"navStudents",
+finance:"navFinance",
+schedule:"navSchedule",
+teacher:"navTeacher"
+
+};
+
+
+if(nav[id]){
+
+document
+.getElementById(nav[id])
+.classList.add("active");
+
+}
+
+update();
+
+}
+
+
+
+/* ==========================
+ADD STUDENT
+========================== */
+
+function addStudent(){
+
+let s={
+
+firstName:
+document.getElementById("firstName").value.trim(),
+
+lastName:
+document.getElementById("lastName").value.trim(),
+
+birthDate:
+document.getElementById("birthDate").value,
+
+phone:
+document.getElementById("phone").value.trim(),
+
+status:
+document.getElementById("status").value,
+
+book:
+document.getElementById("book").value.trim(),
+
+weeklySessions:
+Number(
+document.getElementById("weeklySessions").value||1
+),
+
+sessionPrice:
+Number(
+document.getElementById("sessionPrice").value||0
+),
+
+classDay:
+document.getElementById("classDay").value,
+
+classStart:
+document.getElementById("classStart").value,
+
+classEnd:
+document.getElementById("classEnd").value,
+
+goal:
+document.getElementById("goal").value.trim(),
+
+sessions:[],
+
+payments:[],
+
+createdAt:
+new Date().toISOString()
+
+};
+
+
+if(!s.firstName||!s.lastName){
+
+alert(
+"نام و نام خانوادگی را وارد کن"
+);
+
+return;
+
+}
+
+
+students.push(s);
+
+saveData();
+
+clearStudentForm();
+
+showStudents();
+
+update();
+
+alert(
+"زبان‌آموز با موفقیت ثبت شد ✅"
+);
+
+}
+
+
+
+/* ==========================
+CLEAR FORM
+========================== */
+
+function clearStudentForm(){
+
+[
+"firstName",
+"lastName",
+"birthDate",
+"phone",
+"book",
+"weeklySessions",
+"sessionPrice",
+"classStart",
+"classEnd",
+"goal"
+].forEach(id=>{
+
+document.getElementById(id).value="";
+
+});
+
+}
+
+
+
+/* ==========================
+STATUS
+========================== */
+
+function statusText(status){
+
+if(status==="waiting")
+return "⏳ در صف انتظار";
+
+if(status==="graduate")
+return "🎓 فارغ‌التحصیل شده";
+
+return "🟢 ثبت‌نام شده";
+
+}
+
+
+function statusClass(status){
+
+if(status==="waiting")
+return "waiting";
+
+if(status==="graduate")
+return "graduate";
+
+return "registered";
+
+}
+
+
+
+/* ==========================
+FULL NAME
+========================== */
+
+function fullName(s){
+
+return
+`${s.firstName||""} ${s.lastName||""}`.trim();
+
+}
+
+
+
+/* ==========================
+STUDENT LIST
+========================== */
+
+function showStudents(list=students){
+
+let html="";
+
+
+if(!list.length){
+
+html=
+'<div class="empty">زبان‌آموزی پیدا نشد.</div>';
+
+}
+
+
+list.forEach(s=>{
+
+let i=
+students.indexOf(s);
+
+
+html+=`
+
+<div class="student">
+
+<h3>
+👤
+${escapeHTML(fullName(s))}
+</h3>
+
+
+<span class="badge ${statusClass(s.status)}">
+
+${statusText(s.status)}
+
+</span>
+
+
+<span class="badge">
+
+📚
+${escapeHTML(s.book||"-")}
+
+</span>
+
+
+<p>
+📞
+${escapeHTML(s.phone||"-")}
+</p>
+
+
+<p>
+📅
+${s.weeklySessions||0}
+جلسه در هفته
+</p>
+
+
+<p>
+💰
+هر جلسه:
+${Number(s.sessionPrice||0).toLocaleString()}
+ریال
+</p>
+
+
+<p>
+🕐
+${s.classDay||"-"}
+-
+${s.classStart||"--"}
+تا
+${s.classEnd||"--"}
+</p>
+
+
+<button
+onclick="openProfile(${i})">
+
+👤 پروفایل کامل
+
+</button>
+
+
+<button
+onclick="editStudent(${i})">
+
+✏️ ویرایش
+
+</button>
+
+
+<button
+class="red"
+onclick="deleteStudent(${i})">
+
+🗑️ حذف
+
+</button>
+
+
+</div>
+
+`;
+
+});
+
+
+document.getElementById("studentList")
+.innerHTML=html;
+
+}
+
+
+
+/* ==========================
+SEARCH
+========================== */
+
+function searchStudents(){
+
+let q=
+document
+.getElementById("search")
+.value
+.toLowerCase()
+.trim();
+
+
+if(!q){
+
+showStudents();
+
+return;
+
+}
+
+
+let result=
+students.filter(s=>
+
+fullName(s)
+.toLowerCase()
+.includes(q)
+
+||
+
+(s.phone||"")
+.toLowerCase()
+.includes(q)
+
+);
+
+
+showStudents(result);
+
+}
+
+
+
+/* ==========================
+FILTER
+========================== */
+
+function filterStatus(status){
+
+showStudents(
+students.filter(
+s=>s.status===status
+)
+);
+
+}
+
+
+
+/* ==========================
+EDIT
+========================== */
+
+function editStudent(i){
+
+editingIndex=i;
+
+let s=students[i];
+
+
+document.getElementById(
+"editFirstName"
+).value=s.firstName||"";
+
+
+document.getElementById(
+"editLastName"
+).value=s.lastName||"";
+
+
+document.getElementById(
+"editBirthDate"
+).value=s.birthDate||"";
+
+
+document.getElementById(
+"editPhone"
+).value=s.phone||"";
+
+
+document.getElementById(
+"editStatus"
+).value=s.status||"registered";
+
+
+document.getElementById(
+"editBook"
+).value=s.book||"";
+
+
+document.getElementById(
+"editWeeklySessions"
+).value=s.weeklySessions||1;
+
+
+document.getElementById(
+"editSessionPrice"
+).value=s.sessionPrice||0;
+
+
+document.getElementById(
+"editClassDay"
+).value=s.classDay||"شنبه";
+
+
+document.getElementById(
+"editClassStart"
+).value=s.classStart||"";
+
+
+document.getElementById(
+"editClassEnd"
+).value=s.classEnd||"";
+
+
+document.getElementById(
+"editGoal"
+).value=s.goal||"";
+
+
+document.getElementById(
+"editModal"
+).style.display="flex";
+
+}
+
+
+
+function saveEdit(){
+
+if(editingIndex<0)
+return;
+
+
+let old=students[editingIndex];
+
+
+students[editingIndex]={
+
+firstName:
+document
+.getElementById("editFirstName")
+.value.trim(),
+
+lastName:
+document
+.getElementById("editLastName")
+.value.trim(),
+
+birthDate:
+document
+.getElementById("editBirthDate")
+.value,
+
+phone:
+document
+.getElementById("editPhone")
+.value.trim(),
+
+status:
+document
+.getElementById("editStatus")
+.value,
+
+book:
+document
+.getElementById("editBook")
+.value.trim(),
+
+weeklySessions:
+Number(
+document
+.getElementById("editWeeklySessions")
+.value||1
+),
+
+sessionPrice:
+Number(
+document
+.getElementById("editSessionPrice")
+.value||0
+),
+
+classDay:
+document
+.getElementById("editClassDay")
+.value,
+
+classStart:
+document
+.getElementById("editClassStart")
+.value,
+
+classEnd:
+document
+.getElementById("editClassEnd")
+.value,
+
+goal:
+document
+.getElementById("editGoal")
+.value.trim(),
+
+sessions:
+old.sessions||[],
+
+payments:
+old.payments||[],
+
+createdAt:
+old.createdAt
+
+};
+
+
+saveData();
+
+closeEdit();
+
+showStudents();
+
+update();
+
+alert(
+"اطلاعات ویرایش شد ✅"
+);
+
+}
+
+
+
+function closeEdit(){
+
+document.getElementById(
+"editModal"
+).style.display="none";
+
+editingIndex=-1;
+
+}
+
+
+
+/* ==========================
+DELETE
+========================== */
+
+function deleteStudent(i){
+
+if(
+confirm(
+"این زبان‌آموز حذف شود؟"
+)
+){
+
+students.splice(i,1);
+
+saveData();
+
+showStudents();
+
+update();
+
+}
+
+}
+
+
+
+/* ==========================
+FINANCE
+========================== */
+
+function getTotalSessions(s){
+
+return
+(s.sessions||[]).length;
+
+}
+
+
+function getTotalDebt(s){
+
+return
+getTotalSessions(s) *
+Number(s.sessionPrice||0);
+
+}
+
+
+function getTotalReceived(s){
+
+return
+(s.payments||[])
+.reduce(
+(sum,p)=>
+sum+Number(p.amount||0),
+0
+);
+
+}
+
+
+function getBalance(s){
+
+return
+getTotalDebt(s)-
+getTotalReceived(s);
+
+}
+
+
+
+/* ==========================
+FINANCE PAGE
+========================== */
+
+function showFinance(){
+
+let totalReceived=0;
+
+let totalDebt=0;
+
+let totalCredit=0;
+
+let html="";
+
+
+let registered=
+students.filter(
+s=>s.status==="registered"
+);
+
+
+if(!registered.length){
+
+html=
+'<div class="empty">هنوز زبان‌آموز ثبت‌نام‌شده‌ای وجود ندارد.</div>';
+
+}
+
+
+registered.forEach(s=>{
+
+let i=
+students.indexOf(s);
+
+
+let debt=
+getTotalDebt(s);
+
+let received=
+getTotalReceived(s);
+
+let balance=
+getBalance(s);
+
+
+totalReceived+=received;
+
+
+if(balance>0)
+totalDebt+=balance;
+
+else if(balance<0)
+totalCredit+=
+Math.abs(balance);
+
+
+let balanceText="تسویه";
+
+let balanceClass="moneyZero";
+
+
+if(balance>0){
+
+balanceText=
+`بدهکار:
+${balance.toLocaleString()}
+ریال`;
+
+balanceClass=
+"moneyPositive";
+
+}
+
+
+if(balance<0){
+
+balanceText=
+`بستانکار:
+${Math.abs(balance).toLocaleString()}
+ریال`;
+
+balanceClass=
+"moneyNegative";
+
+}
+
+
+html+=`
+
+<div class="finance">
+
+<h3>
+👤
+${escapeHTML(fullName(s))}
+</h3>
+
+
+<p>
+📚 تعداد جلسات ثبت‌شده:
+<b>
+${getTotalSessions(s)}
+</b>
+</p>
+
+
+<p>
+💰 هزینه جلسات:
+<b>
+${debt.toLocaleString()}
+ریال
+</b>
+</p>
+
+
+<p>
+💵 دریافتی:
+<b>
+${received.toLocaleString()}
+ریال
+</b>
+</p>
+
+
+<p class="${balanceClass}">
+${balanceText}
+</p>
+
+
+<button
+class="green"
+onclick="addPayment(${i})">
+
+💵 ثبت دریافتی
+
+</button>
+
+
+<button
+onclick="showPayments(${i})">
+
+📋 تاریخچه دریافتی‌ها
+
+</button>
+
+
+</div>
+
+`;
+
+});
+
+
+document.getElementById(
+"financeList"
+).innerHTML=html;
+
+
+document.getElementById(
+"totalReceived"
+).innerText=
+totalReceived.toLocaleString()
++" ریال";
+
+
+document.getElementById(
+"totalDebt"
+).innerText=
+totalDebt.toLocaleString()
++" ریال";
+
+
+document.getElementById(
+"totalCredit"
+).innerText=
+totalCredit.toLocaleString()
++" ریال";
+
+}
+
+
+
+/* ==========================
+ADD PAYMENT
+========================== */
+
+function addPayment(i){
+
+let amount=
+prompt(
+"مبلغ دریافتی را به ریال وارد کنید:"
+);
+
+
+if(amount===null)
+return;
+
+
+amount=Number(amount);
+
+
+if(!amount||amount<=0){
+
+alert(
+"مبلغ معتبر وارد کن."
+);
+
+return;
+
+}
+
+
+let date=
+prompt(
+"تاریخ دریافت را وارد کنید:",
+new Date().toLocaleDateString("fa-IR")
+);
+
+
+if(!date)
+return;
+
+
+students[i].payments.push({
+
+amount:amount,
+
+date:date,
+
+createdAt:
+new Date().toISOString()
+
+});
+
+
+saveData();
+
+showFinance();
+
+update();
+
+alert(
+"دریافتی ثبت شد ✅"
+);
+
+}
+
+
+
+/* ==========================
+PAYMENT HISTORY
+========================== */
+
+function showPayments(i){
+
+let s=students[i];
+
+let payments=
+s.payments||[];
+
+
+let html=
+`<h2>
+📋 دریافتی‌های
+${escapeHTML(fullName(s))}
+</h2>`;
+
+
+if(!payments.length){
+
+html+=
+'<p class="empty">هنوز دریافتی ثبت نشده است.</p>';
+
+}
+
+
+payments.forEach(p=>{
+
+html+=`
+
+<div class="session">
+
+<b>
+📅
+${escapeHTML(p.date)}
+</b>
+
+<p>
+💵
+${Number(p.amount).toLocaleString()}
+ریال
+</p>
+
+</div>
+
+`;
+
+});
+
+
+html+=`
+
+<button
+class="gray"
+onclick="closeProfile()">
+
+بستن
+
+</button>
+
+`;
+
+
+document.getElementById(
+"profileContent"
+).innerHTML=html;
+
+
+document.getElementById(
+"profileModal"
+).style.display="flex";
+
+}
+
+
+
+/* ==========================
+PROFILE
+========================== */
+
+function openProfile(i){
+
+profileIndex=i;
+
+let s=students[i];
+
+let debt=
+getTotalDebt(s);
+
+let received=
+getTotalReceived(s);
+
+let balance=
+getBalance(s);
+
+
+let html=`
+
+<h2>
+👤
+${escapeHTML(fullName(s))}
+</h2>
+
+
+<span class="badge ${statusClass(s.status)}">
+
+${statusText(s.status)}
+
+</span>
+
+
+<hr>
+
+
+<p>
+🎂 تاریخ تولد:
+<b>
+${s.birthDate||"-"}
+</b>
+</p>
+
+
+<p>
+📞 تلفن:
+<b>
+${escapeHTML(s.phone||"-")}
+</b>
+</p>
+
+
+<p>
+📚 کتاب:
+<b>
+${escapeHTML(s.book||"-")}
+</b>
+</p>
+
+
+<p>
+📅 جلسات هفتگی:
+<b>
+${s.weeklySessions||0}
+</b>
+</p>
+
+
+<p>
+💰 قیمت هر جلسه:
+<b>
+${Number(s.sessionPrice||0).toLocaleString()}
+ریال
+</b>
+</p>
+
+
+<p>
+🕐 کلاس:
+<b>
+${s.classDay||"-"}
+،
+${s.classStart||"--"}
+تا
+${s.classEnd||"--"}
+</b>
+</p>
+
+
+<p>
+🎯 هدف:
+${escapeHTML(s.goal||"-")}
+</p>
+
+
+<hr>
+
+
+<h3>
+💰 وضعیت مالی
+</h3>
+
+
+<p>
+هزینه جلسات:
+<b>
+${debt.toLocaleString()}
+ریال
+</b>
+</p>
+
+
+<p>
+دریافتی:
+<b>
+${received.toLocaleString()}
+ریال
+</b>
+</p>
+
+
+<p>
+وضعیت:
+<b>
+
+${
+balance>0
+?
+"بدهکار "+
+balance.toLocaleString()+
+" ریال"
+:
+balance<0
+?
+"بستانکار "+
+Math.abs(balance).toLocaleString()+
+" ریال"
+:
+"تسویه"
+}
+
+</b>
+</p>
+
+
+<hr>
+
+
+<h3>
+📝 جلسات
+</h3>
+
+`;
+
+
+if(!(s.sessions||[]).length){
+
+html+=
+'<p class="empty">هنوز جلسه‌ای ثبت نشده است.</p>';
+
+}
+
+
+(s.sessions||[])
+.slice()
+.reverse()
+.forEach(x=>{
+
+html+=`
+
+<div class="session">
+
+<b>
+📅
+${escapeHTML(x.date||"-")}
+</b>
+
+<p>
+📚
+${escapeHTML(x.topic||"-")}
+</p>
+
+<p>
+⭐ ارزیابی:
+${x.score||0}/100
+</p>
+
+<p>
+${escapeHTML(x.report||"")}
+</p>
+
+</div>
+
+`;
+
+});
+
+
+html+=`
+
+<hr>
+
+<h3>
+➕ ثبت جلسه
+</h3>
+
+<input
+id="sessionDate"
+type="date">
+
+
+<input
+id="sessionTopic"
+placeholder="موضوع جلسه">
+
+
+<textarea
+id="sessionReport"
+placeholder="گزارش جلسه">
+</textarea>
+
+
+<input
+id="sessionScore"
+type="number"
+min="0"
+max="100"
+placeholder="ارزیابی از 100">
+
+
+<button onclick="addSession()">
+
+💾 ثبت جلسه
+
+</button>
+
+`;
+
+
+document.getElementById(
+"profileContent"
+).innerHTML=html;
+
+
+document.getElementById(
+"profileModal"
+).style.display="flex";
+
+}
+
+
+
+/* ==========================
+ADD SESSION
+========================== */
+
+function addSession(){
+
+if(profileIndex<0)
+return;
+
+
+let date=
+document.getElementById(
+"sessionDate"
+).value;
+
+
+let topic=
+document.getElementById(
+"sessionTopic"
+).value.trim();
+
+
+let report=
+document.getElementById(
+"sessionReport"
+).value.trim();
+
+
+let score=
+Number(
+document.getElementById(
+"sessionScore"
+).value||0
+);
+
+
+if(!date||!topic){
+
+alert(
+"تاریخ و موضوع جلسه را وارد کن."
+);
+
+return;
+
+}
+
+
+students[profileIndex]
+.sessions.push({
+
+date,
+topic,
+report,
+score
+
+});
+
+
+saveData();
+
+update();
+
+openProfile(profileIndex);
+
+}
+
+
+
+/* ==========================
+CALENDAR
+========================== */
+
+function showCalendar(){
+
+let days=[
+
+"شنبه",
+"یکشنبه",
+"دوشنبه",
+"سه‌شنبه",
+"چهارشنبه",
+"پنجشنبه",
+"جمعه"
+
+];
+
+
+let html="";
+
+
+days.forEach(day=>{
+
+let list=
+students.filter(
+s=>
+s.status==="registered" &&
+s.classDay===day
+);
+
+
+html+=`
+
+<div class="day">
+
+<div class="dayTitle">
+
+📌 ${day}
+
+</div>
+
+`;
+
+
+if(!list.length){
+
+html+=
+'<p>کلاسی ثبت نشده است.</p>';
+
+}
+
+
+list.forEach(s=>{
+
+html+=`
+
+<p>
+
+🕐
+${s.classStart||"--"}
+تا
+${s.classEnd||"--"}
+
+<br>
+
+👤
+${escapeHTML(fullName(s))}
+
+<br>
+
+📚
+${escapeHTML(s.book||"-")}
+
+</p>
+
+`;
+
+});
+
+
+html+=
+`</div>`;
+
+});
+
+
+document.getElementById(
+"calendar"
+).innerHTML=html;
+
+}
+
+
+
+/* =================================================
+CLASS ALARM SYSTEM
+================================================= */
+
+
+/* درخواست اجازه اعلان */
+
+function requestNotificationPermission(){
+
+if(!("Notification" in window)){
+
+alert(
+"مرورگر این گوشی از اعلان پشتیبانی نمی‌کند."
+);
+
+return;
+
+}
+
+
+Notification
+.requestPermission()
+.then(permission=>{
+
+if(permission==="granted"){
+
+alert(
+"اعلان‌ها فعال شدند 🔔"
+);
+
+}
+
+else{
+
+alert(
+"اجازه اعلان داده نشد."
+);
+
+}
+
+updateAlarmStatus();
+
+});
+
+}
+
+
+
+/* صدای Ding */
+
+function playDing(){
+
+try{
+
+let AudioContext=
+window.AudioContext||
+window.webkitAudioContext;
+
+let ctx=
+new AudioContext();
+
+let oscillator=
+ctx.createOscillator();
+
+let gain=
+ctx.createGain();
+
+
+oscillator.type="sine";
+
+oscillator.frequency.setValueAtTime(
+880,
+ctx.currentTime
+);
+
+oscillator.frequency.exponentialRampToValueAtTime(
+440,
+ctx.currentTime+0.35
+);
+
+
+gain.gain.setValueAtTime(
+0.001,
+ctx.currentTime
+);
+
+gain.gain.exponentialRampToValueAtTime(
+0.5,
+ctx.currentTime+0.03
+);
+
+gain.gain.exponentialRampToValueAtTime(
+0.001,
+ctx.currentTime+0.5
+);
+
+
+oscillator.connect(gain);
+
+gain.connect(ctx.destination);
+
+oscillator.start();
+
+oscillator.stop(
+ctx.currentTime+0.55
+);
+
+}catch(e){
+
+console.log("Audio error",e);
+
+}
+
+}
+
+
+
+/* اعلان */
+
+function showClassNotification(student,minutes=0){
+
+let name=
+fullName(student);
+
+
+playDing();
+
+
+let title=
+minutes===15
+?
+"⏰ ۱۵ دقیقه تا کلاس"
+:
+"🔔 کلاس شروع شد";
+
+
+let body=
+minutes===15
+?
+`۱۵ دقیقه تا کلاس ${name} باقی مانده است.`
+:
+`کلاس ${name} شروع شد.`;
+
+
+if(
+"Notification" in window &&
+Notification.permission==="granted"
+){
+
+new Notification(
+title,
+{
+body:body,
+icon:"./icon.png",
+tag:
+"student-"+name+"-"+minutes
+}
+);
+
+}
+
+
+alert(
+title+
+"\n\n"+
+body
+);
+
+}
+
+
+
+/* جلوگیری از اجرای چندباره */
+
+let triggeredAlarms={};
+
+
+/* بررسی کلاس‌ها */
+
+function checkClassAlarms(){
+
+let now=
+new Date();
+
+
+let currentHour=
+String(now.getHours())
+.padStart(2,"0");
+
+
+let currentMinute=
+String(now.getMinutes())
+.padStart(2,"0");
+
+
+let currentTime=
+currentHour+":"+currentMinute;
+
+
+students
+.filter(
+s=>s.status==="registered"
+)
+.forEach(student=>{
+
+if(!student.classStart)
+return;
+
+
+let key=
+fullName(student)+
+"-"+
+now.toDateString()+
+"-"+
+currentTime;
+
+
+if(
+student.classStart===currentTime &&
+!triggeredAlarms[key]
+){
+
+triggeredAlarms[key]=true;
+
+showClassNotification(
+student,
+0
+);
+
+}
+
+
+/* ۱۵ دقیقه قبل */
+
+let parts=
+student.classStart.split(":");
+
+let hour=
+Number(parts[0]);
+
+let minute=
+Number(parts[1]);
+
+
+let classMinutes=
+hour*60+minute;
+
+let nowMinutes=
+now.getHours()*60+
+now.getMinutes();
+
+
+if(
+classMinutes-nowMinutes===15
+){
+
+let key15=
+fullName(student)+
+"-"+
+now.toDateString()+
+"-15-"+
+currentTime;
+
+
+if(!triggeredAlarms[key15]){
+
+triggeredAlarms[key15]=true;
+
+showClassNotification(
+student,
+15
+);
+
+}
+
+}
+
+});
+
+}
+
+
+
+/* اجرای بررسی هر ۱۰ ثانیه */
+
+setInterval(
+checkClassAlarms,
+10000
+);
+
+
+
+/* وضعیت هشدار */
+
+function updateAlarmStatus(){
+
+let box=
+document.getElementById(
+"alarmStatus"
+);
+
+if(!box)
+return;
+
+
+let registered=
+students.filter(
+s=>
+s.status==="registered" &&
+s.classStart
+);
+
+
+if(!registered.length){
+
+box.className="alarmBox";
+
+box.innerHTML=
+"هیچ کلاس زمان‌بندی‌شده‌ای ندارید.";
+
+return;
+
+}
+
+
+box.className=
+"alarmBox alarmOn";
+
+
+box.innerHTML=
+`
+<b>🟢 سیستم هشدار فعال است</b>
+<br><br>
+${registered.length}
+کلاس زمان‌بندی شده دارید.
+<br>
+۱۵ دقیقه قبل و در زمان شروع کلاس بررسی می‌شود.
+`;
+
+}
+
+
+
+/* =================================================
+BACKUP
+================================================= */
+
+function backup(){
+
+let data=
+JSON.stringify(
+{
+students,
+classes
+},
+null,
+2
+);
+
+
+navigator.clipboard
+.writeText(data)
+.then(()=>{
+
+alert(
+"اطلاعات پشتیبان کپی شد 💾"
+);
+
+})
+.catch(()=>{
+
+alert(
+"کپی خودکار توسط مرورگر اجازه داده نشد."
+);
+
+});
+
+}
+
+
+
+/* =================================================
+EXPORT
+================================================= */
+
+function exportData(){
+
+let data=
+JSON.stringify(
+{
+students,
+classes
+},
+null,
+2
+);
+
+
+let blob=
+new Blob(
+[data],
+{
+type:"application/json"
+}
+);
+
+
+let url=
+URL.createObjectURL(blob);
+
+
+let a=
+document.createElement("a");
+
+
+a.href=url;
+
+a.download=
+"AliNagheli_Backup.json";
+
+
+a.click();
+
+
+URL.revokeObjectURL(url);
+
+}
+
+
+
+/* =================================================
+DELETE ALL
+================================================= */
+
+function clearAll(){
+
+if(
+confirm(
+"⚠️ همه اطلاعات حذف شود؟ این عملیات قابل بازگشت نیست."
+)
+){
+
+students=[];
+
+classes=[];
+
+
+localStorage.removeItem(
+"ali_students"
+);
+
+localStorage.removeItem(
+"ali_classes"
+);
+
+
+showStudents();
+
+update();
+
+alert(
+"اطلاعات حذف شد."
+);
+
+}
+
+}
+
+
+
+/* =================================================
+ESCAPE HTML
+================================================= */
+
+function escapeHTML(text){
+
+return String(text||"")
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
+
+}
+
+
+
+/* =================================================
+CLOSE PROFILE
+================================================= */
+
+function closeProfile(){
+
+document.getElementById(
+"profileModal"
+).style.display="none";
+
+profileIndex=-1;
+
+}
+
+
+
+/* =================================================
+START
+================================================= */
+
+showStudents();
+
+showFinance();
+
+showCalendar();
+
+update();
+
+page("home");
+
+updateAlarmStatus();
+
+
+/* هر دقیقه وضعیت را تازه کن */
+
+setInterval(
+updateAlarmStatus,
+60000
+);
+
+</script>
+
+</body>
+</html>
